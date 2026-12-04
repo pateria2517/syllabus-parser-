@@ -1,0 +1,1785 @@
+/* ==========================================================================
+   THE DAILY SYLLABUS — Notion Workspace Design System
+   Authentic Notion Light (#FFFFFF / #F7F6F3 / #37352F) & Dark (#191919 / #202020)
+   Inter / system grotesque typography, soft radii, and subtle status pills.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  --font-notion: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
+
+  /* Radii */
+  --r-check: 3px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-xl: 10px;
+  --r-pill: 999px;
+
+  /* Light defaults (overridden by @media / meta / @supports light-dark) */
+  --bg-page: #ffffff;
+  --bg-surface: #f7f6f3;
+  --bg-block: #f1f1ef;
+  --bg-elevated: #ffffff;
+  --bg-hover: rgba(55, 53, 47, 0.06);
+  --bg-active: rgba(55, 53, 47, 0.09);
+
+  --text-primary: #37352f;
+  --text-secondary: #6b6a66;
+  --text-muted: #787774;
+
+  --border-subtle: #e9e9e7;
+  --border-control: #d3d2ce;
+  --border-strong: #b3b2ad;
+
+  --accent: #2383e2;
+  --accent-text: #1b6ec2;
+  --accent-solid: #1d6ec2;
+  --accent-solid-hover: #175da5;
+  --accent-soft: #e7f3f8;
+
+  --tag-gray-bg: #f1f1ef;
+  --tag-gray-fg: #565551;
+  --tag-gray-dot: #9b9a97;
+
+  --tag-blue-bg: #e7f3f8;
+  --tag-blue-fg: #1e567d;
+  --tag-blue-dot: #2383e2;
+
+  --tag-green-bg: #eef3ed;
+  --tag-green-fg: #295d3e;
+  --tag-green-dot: #448361;
+
+  --tag-amber-bg: #faf3dd;
+  --tag-amber-fg: #815d1f;
+
+  --tag-red-bg: #fdebec;
+  --tag-red-fg: #9f352e;
+
+  --shadow-card: 0 1px 2px rgba(15, 15, 15, 0.05), 0 0 0 1px rgba(15, 15, 15, 0.05);
+  --shadow-modal: 0 16px 40px rgba(15, 15, 15, 0.16), 0 0 0 1px rgba(15, 15, 15, 0.08);
+  --scrollbar-track: #f7f6f3;
+  --scrollbar-thumb: #d3d1cb;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  accent-color: var(--accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: #191919;
+    --bg-surface: #202020;
+    --bg-block: #252525;
+    --bg-elevated: #252525;
+    --bg-hover: rgba(255, 255, 255, 0.055);
+    --bg-active: rgba(255, 255, 255, 0.09);
+
+    --text-primary: rgba(255, 255, 255, 0.88);
+    --text-secondary: #9b9b9b;
+    --text-muted: #8b8b8b;
+
+    --border-subtle: #2f2f2f;
+    --border-control: #424242;
+    --border-strong: #626262;
+
+    --accent: #2383e2;
+    --accent-text: #529cca;
+    --accent-solid: #1d6ec2;
+    --accent-solid-hover: #2383e2;
+    --accent-soft: #1f282d;
+
+    --tag-gray-bg: #2a2a2a;
+    --tag-gray-fg: #cfcfcf;
+    --tag-gray-dot: #8b8b8b;
+
+    --tag-blue-bg: #1f282d;
+    --tag-blue-fg: #79b4eb;
+    --tag-blue-dot: #447acb;
+
+    --tag-green-bg: #242b26;
+    --tag-green-fg: #7bc494;
+    --tag-green-dot: #4f9768;
+
+    --tag-amber-bg: #372e20;
+    --tag-amber-fg: #dfb256;
+
+    --tag-red-bg: #332523;
+    --tag-red-fg: #e8847d;
+
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    --shadow-modal: 0 20px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    --scrollbar-track: #202020;
+    --scrollbar-thumb: #424242;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --bg-page: #191919;
+  --bg-surface: #202020;
+  --bg-block: #252525;
+  --bg-elevated: #252525;
+  --bg-hover: rgba(255, 255, 255, 0.055);
+  --bg-active: rgba(255, 255, 255, 0.09);
+
+  --text-primary: rgba(255, 255, 255, 0.88);
+  --text-secondary: #9b9b9b;
+  --text-muted: #8b8b8b;
+
+  --border-subtle: #2f2f2f;
+  --border-control: #424242;
+  --border-strong: #626262;
+
+  --accent: #2383e2;
+  --accent-text: #529cca;
+  --accent-solid: #1d6ec2;
+  --accent-solid-hover: #2383e2;
+  --accent-soft: #1f282d;
+
+  --tag-gray-bg: #2a2a2a;
+  --tag-gray-fg: #cfcfcf;
+  --tag-gray-dot: #8b8b8b;
+
+  --tag-blue-bg: #1f282d;
+  --tag-blue-fg: #79b4eb;
+  --tag-blue-dot: #447acb;
+
+  --tag-green-bg: #242b26;
+  --tag-green-fg: #7bc494;
+  --tag-green-dot: #4f9768;
+
+  --tag-amber-bg: #372e20;
+  --tag-amber-fg: #dfb256;
+
+  --tag-red-bg: #332523;
+  --tag-red-fg: #e8847d;
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-modal: 0 20px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  --scrollbar-track: #202020;
+  --scrollbar-thumb: #424242;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --bg-page: #ffffff;
+  --bg-surface: #f7f6f3;
+  --bg-block: #f1f1ef;
+  --bg-elevated: #ffffff;
+  --bg-hover: rgba(55, 53, 47, 0.06);
+  --bg-active: rgba(55, 53, 47, 0.09);
+
+  --text-primary: #37352f;
+  --text-secondary: #6b6a66;
+  --text-muted: #787774;
+
+  --border-subtle: #e9e9e7;
+  --border-control: #d3d2ce;
+  --border-strong: #b3b2ad;
+
+  --accent: #2383e2;
+  --accent-text: #1b6ec2;
+  --accent-solid: #1d6ec2;
+  --accent-solid-hover: #175da5;
+  --accent-soft: #e7f3f8;
+
+  --tag-gray-bg: #f1f1ef;
+  --tag-gray-fg: #565551;
+  --tag-gray-dot: #9b9a97;
+
+  --tag-blue-bg: #e7f3f8;
+  --tag-blue-fg: #1e567d;
+  --tag-blue-dot: #2383e2;
+
+  --tag-green-bg: #eef3ed;
+  --tag-green-fg: #295d3e;
+  --tag-green-dot: #448361;
+
+  --tag-amber-bg: #faf3dd;
+  --tag-amber-fg: #815d1f;
+
+  --tag-red-bg: #fdebec;
+  --tag-red-fg: #9f352e;
+
+  --shadow-card: 0 1px 2px rgba(15, 15, 15, 0.05), 0 0 0 1px rgba(15, 15, 15, 0.05);
+  --shadow-modal: 0 16px 40px rgba(15, 15, 15, 0.16), 0 0 0 1px rgba(15, 15, 15, 0.08);
+  --scrollbar-track: #f7f6f3;
+  --scrollbar-thumb: #d3d1cb;
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-page: light-dark(#ffffff, #191919);
+    --bg-surface: light-dark(#f7f6f3, #202020);
+    --bg-block: light-dark(#f1f1ef, #252525);
+    --bg-elevated: light-dark(#ffffff, #252525);
+    --bg-hover: light-dark(rgba(55, 53, 47, 0.06), rgba(255, 255, 255, 0.055));
+    --bg-active: light-dark(rgba(55, 53, 47, 0.09), rgba(255, 255, 255, 0.09));
+
+    --text-primary: light-dark(#37352f, rgba(255, 255, 255, 0.88));
+    --text-secondary: light-dark(#6b6a66, #9b9b9b);
+    --text-muted: light-dark(#787774, #8b8b8b);
+
+    --border-subtle: light-dark(#e9e9e7, #2f2f2f);
+    --border-control: light-dark(#d3d2ce, #424242);
+    --border-strong: light-dark(#b3b2ad, #626262);
+
+    --accent-text: light-dark(#1b6ec2, #529cca);
+    --accent-soft: light-dark(#e7f3f8, #1f282d);
+
+    --tag-gray-bg: light-dark(#f1f1ef, #2a2a2a);
+    --tag-gray-fg: light-dark(#565551, #cfcfcf);
+    --tag-gray-dot: light-dark(#9b9a97, #8b8b8b);
+
+    --tag-blue-bg: light-dark(#e7f3f8, #1f282d);
+    --tag-blue-fg: light-dark(#1e567d, #79b4eb);
+    --tag-blue-dot: light-dark(#2383e2, #447acb);
+
+    --tag-green-bg: light-dark(#eef3ed, #242b26);
+    --tag-green-fg: light-dark(#295d3e, #7bc494);
+    --tag-green-dot: light-dark(#448361, #4f9768);
+
+    --tag-amber-bg: light-dark(#faf3dd, #372e20);
+    --tag-amber-fg: light-dark(#815d1f, #dfb256);
+
+    --tag-red-bg: light-dark(#fdebec, #332523);
+    --tag-red-fg: light-dark(#9f352e, #e8847d);
+
+    --scrollbar-track: light-dark(#f7f6f3, #202020);
+    --scrollbar-thumb: light-dark(#d3d1cb, #424242);
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --bg-page: Canvas;
+    --bg-surface: Canvas;
+    --bg-block: Canvas;
+    --bg-elevated: Canvas;
+    --bg-hover: Highlight;
+    --text-primary: CanvasText;
+    --text-secondary: GrayText;
+    --border-subtle: CanvasText;
+    --border-control: CanvasText;
+    --border-strong: CanvasText;
+    --accent: Highlight;
+    --accent-solid: Highlight;
+  }
+
+  ul.topic-list[data-drop="true"]::after {
+    background: Highlight;
+    box-shadow: none;
+  }
+
+  ul.topic-list[data-drop="true"]::before {
+    border-color: Highlight;
+    background: Canvas;
+  }
+
+  .topic-row.is-grabbed {
+    outline: 2px solid Highlight;
+    box-shadow: none;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-notion);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+[role="tab"],
+summary,
+a {
+  cursor: pointer;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--bg-block);
+  padding: 0.12em 0.35em;
+  border-radius: var(--r-sm);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Theme toggle icon visibility driven by CSS without JS class toggles */
+.theme-toggle-btn .label-when-light,
+.theme-toggle-btn .label-when-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.theme-toggle-btn .label-when-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle-btn .label-when-light {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle-btn .label-when-dark {
+    display: inline-flex;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle-btn .label-when-light {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle-btn .label-when-dark {
+  display: inline-flex;
+}
+
+/* ==========================================================================
+   App Shell & Notion Page Header
+   ========================================================================== */
+
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  max-width: 1320px;
+  margin-inline: auto;
+  background: var(--bg-page);
+}
+
+.notion-page-header {
+  padding: 2.25rem var(--space-6) var(--space-3);
+}
+
+.notion-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.notion-page-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  flex: none;
+}
+
+.notion-page-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.notion-page-subtitle {
+  margin: 0.3rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Notion Database View Tabs & Action Ribbon
+   ========================================================================== */
+
+.tabs-root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.section-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-inline: var(--space-6);
+  background: var(--bg-page);
+}
+
+.section-tablist {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: inline proximity;
+  gap: 0.25rem;
+}
+
+.section-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.75rem;
+  margin-block: 0.2rem;
+  min-block-size: 38px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.section-tab:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.section-tab[aria-selected="true"] {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.section-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.35rem -0.2rem;
+  border-block-end: 2px solid var(--text-primary);
+}
+
+.tab-count-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.05rem 0.42rem;
+  border-radius: var(--r-pill);
+  background: var(--bg-block);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.section-tab[aria-selected="true"] .tab-count-box {
+  background: var(--bg-active);
+  color: var(--text-primary);
+}
+
+.section-ribbon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding-block: 0.25rem;
+}
+
+/* Tab panel wrapper: NO padding/borders directly on [role="tabpanel"] because of hidden="until-found" */
+.tabpanel-host {
+  min-height: 0;
+}
+
+.tabpanel-host:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.panel-inner {
+  padding: var(--space-5) var(--space-6) var(--space-6);
+  flex: 1;
+}
+
+/* ==========================================================================
+   Notion Buttons & Inputs
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  padding: 0.4rem 0.75rem;
+  min-block-size: 32px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-md);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.btn--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--accent-solid);
+  color: #ffffff;
+  border-color: var(--accent-solid);
+  font-weight: 500;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--accent-solid-hover);
+  border-color: var(--accent-solid-hover);
+  color: #ffffff;
+}
+
+.btn--sm {
+  padding: 0.24rem 0.6rem;
+  min-block-size: 28px;
+  font-size: 0.8125rem;
+}
+
+.btn--icon {
+  padding: 0.25rem 0.45rem;
+  min-width: 28px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.field-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.field-hint {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.field-error {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--r-md);
+  background: var(--tag-red-bg);
+  color: var(--tag-red-fg);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-block-size: 36px;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-md);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.textarea {
+  min-height: 144px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Tab 1: Clean Full-Screen Topic Ledger & Expandable Drawers
+   ========================================================================== */
+
+.ledger-main {
+  min-width: 0;
+}
+
+.ledger-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ledger-actions .btn[aria-expanded="true"]:not(.btn--primary) {
+  background: var(--bg-active);
+  border-color: var(--border-strong);
+}
+
+.expandable-drawer {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  background: var(--bg-surface);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+  box-shadow: var(--shadow-card);
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.drawer-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.import-drawer-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) minmax(260px, 1.4fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.inline-status-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.45rem 0.75rem;
+  margin-bottom: var(--space-3);
+  border-radius: var(--r-md);
+  background: var(--tag-green-bg);
+  color: var(--tag-green-fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.unit-groups-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.unit-group-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.section-header-rule {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+}
+
+.section-heading {
+  margin: 0.1rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Upload Dropzone (Notion Embed/Upload Block style) */
+.dropzone {
+  position: relative;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--bg-page);
+  padding: var(--space-4);
+  text-align: center;
+  margin-bottom: var(--space-3);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.dropzone.is-dragging {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  border-style: solid;
+}
+
+.dropzone-title {
+  margin: 0.35rem 0 0.15rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.dropzone-sub {
+  margin: 0 0 0.7rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.intake-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* Detection Preview Box */
+.preview-box {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-3);
+}
+
+.preview-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  font-size: 0.875rem;
+}
+
+.preview-list {
+  list-style: none;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  max-height: 270px;
+  overflow-y: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  background: var(--bg-page);
+}
+
+.preview-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.preview-item:last-child {
+  border-bottom: none;
+}
+
+.preview-item-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.preview-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+}
+
+/* Callout Summary Metrics */
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.stat-cell {
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.stat-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.stat-value {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.progress-wrap {
+  margin-bottom: var(--space-3);
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--bg-block);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  transition: width 220ms ease;
+}
+
+/* Search & Filter Toolbar */
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+  margin-bottom: var(--space-3);
+}
+
+.search-box {
+  flex: 1 1 210px;
+  display: flex;
+  align-items: center;
+  border-radius: var(--r-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-control);
+  padding-inline: 0.55rem;
+  color: var(--text-secondary);
+}
+
+.search-box input {
+  border: none;
+  min-block-size: 32px;
+  padding-inline: 0.4rem;
+  background: transparent;
+  box-shadow: none;
+}
+
+.search-box input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.search-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.segmented-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  padding: 0.15rem;
+  border-radius: var(--r-md);
+  background: var(--bg-block);
+}
+
+.segmented-btn {
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 0.28rem 0.6rem;
+  min-block-size: 28px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.segmented-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.segmented-btn[aria-pressed="true"] {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 15, 15, 0.08);
+}
+
+/* Inline Quick-Add Topic Bar */
+.quick-add-form {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.8fr) minmax(120px, 1fr) minmax(140px, 1fr) auto;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  margin-bottom: var(--space-3);
+  background: var(--bg-page);
+}
+
+/* Topic Row Items (Notion To-Do + Database Row Style) */
+.topic-list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  overflow: visible;
+  background: var(--bg-page);
+}
+
+ul.topic-list[data-drop="true"]::before {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: 41;
+  left: calc(var(--drop-x) + 2px);
+  top: calc(var(--drop-y) - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--bg-page);
+}
+
+ul.topic-list[data-drop="true"]::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: 40;
+  left: calc(var(--drop-x) + 8px);
+  top: calc(var(--drop-y) - 1px);
+  width: calc(var(--drop-w) - 12px);
+  height: var(--drop-h, 2px);
+  background: var(--accent);
+  border-radius: var(--r-pill);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.topic-row {
+  scroll-margin: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.75rem 0.9rem;
+  background: var(--bg-page);
+  transition: background-color 120ms ease;
+}
+
+.topic-row:first-child {
+  border-top-left-radius: var(--r-lg);
+  border-top-right-radius: var(--r-lg);
+}
+
+.topic-row:last-child {
+  border-bottom: none;
+  border-bottom-left-radius: var(--r-lg);
+  border-bottom-right-radius: var(--r-lg);
+}
+
+.topic-row:hover {
+  background: var(--bg-hover);
+}
+
+.topic-row.is-dragged {
+  position: relative;
+  z-index: 25;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-modal);
+  border-radius: var(--r-md);
+  opacity: 0.96;
+}
+
+.topic-row.is-grabbed {
+  position: relative;
+  z-index: 15;
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 2px var(--accent);
+  border-radius: var(--r-md);
+}
+
+.topic-row:has(.drag-handle:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: var(--r-md);
+}
+
+.topic-row.is-complete .topic-title-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.topic-row-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.topic-row-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.drag-handle {
+  flex: none;
+  margin-top: 0.05rem;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  opacity: 0.55;
+  transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.topic-row:hover .drag-handle,
+.drag-handle:focus-visible,
+.drag-handle[aria-pressed="true"] {
+  opacity: 1;
+  color: var(--text-primary);
+  background: var(--bg-block);
+}
+
+.drag-handle[aria-pressed="true"] {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+
+.drag-handle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+html.is-dragging-list,
+html.is-dragging-list * {
+  cursor: grabbing !important;
+}
+
+.reorder-key-hint {
+  display: none;
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.topic-row:has(.drag-handle:focus-visible) .reorder-key-hint,
+.topic-row.is-grabbed .reorder-key-hint {
+  display: inline-block;
+}
+
+.topic-row.is-grabbed .reorder-key-hint {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+@media (pointer: coarse) {
+  .drag-handle {
+    width: 30px;
+    height: 30px;
+    opacity: 0.8;
+  }
+}
+
+/* Notion-style checkbox button */
+.topic-status-cycle {
+  flex: none;
+  margin-top: 0.15rem;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--r-check);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.topic-status-cycle:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+}
+
+.topic-status-cycle[data-status="in_progress"] {
+  background: var(--tag-blue-bg);
+  border-color: var(--tag-blue-dot);
+  color: var(--tag-blue-fg);
+}
+
+.topic-status-cycle[data-status="complete"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.topic-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.topic-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Notion Select / Status Property Pills */
+.notion-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--r-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+  background: var(--tag-gray-bg);
+  color: var(--tag-gray-fg);
+}
+
+.notion-pill--status {
+  border-radius: var(--r-pill);
+}
+
+.notion-pill--incomplete {
+  background: var(--tag-gray-bg);
+  color: var(--tag-gray-fg);
+}
+
+.notion-pill--in_progress {
+  background: var(--tag-blue-bg);
+  color: var(--tag-blue-fg);
+}
+
+.notion-pill--complete {
+  background: var(--tag-green-bg);
+  color: var(--tag-green-fg);
+}
+
+.notion-pill--amber {
+  background: var(--tag-amber-bg);
+  color: var(--tag-amber-fg);
+}
+
+.notion-pill--red {
+  background: var(--tag-red-bg);
+  color: var(--tag-red-fg);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.status-dot--incomplete {
+  background: var(--tag-gray-dot);
+}
+
+.status-dot--in_progress {
+  background: var(--tag-blue-dot);
+}
+
+.status-dot--complete {
+  background: var(--tag-green-dot);
+}
+
+.topic-title-text {
+  margin: 0;
+  font-size: 0.96875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.topic-notes-text {
+  margin: 0.22rem 0 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.topic-row-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Status 3-way compact bar */
+.status-tri-group {
+  display: inline-flex;
+  padding: 0.12rem;
+  border-radius: var(--r-md);
+  background: var(--bg-block);
+  gap: 0.12rem;
+}
+
+.status-tri-btn {
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  min-block-size: 26px;
+}
+
+.status-tri-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.status-tri-btn[aria-pressed="true"] {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 15, 15, 0.08);
+}
+
+/* Topic Links Strip (Notion Bookmark-style compact chips) */
+.topic-links-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding-left: 1.9rem;
+}
+
+.topic-link-box {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-sm);
+  background: var(--bg-surface);
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.topic-link-anchor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.18rem 0.5rem;
+  text-decoration: none;
+  color: var(--accent-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.topic-link-anchor:hover {
+  background: var(--bg-hover);
+  text-decoration: underline;
+}
+
+.topic-link-action {
+  border: 0;
+  border-left: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 0.18rem 0.4rem;
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.topic-link-action:hover {
+  background: var(--bg-active);
+  color: var(--text-primary);
+}
+
+/* Inline Add Link & Inline Edit Panels */
+.inline-subform {
+  margin-top: 0.6rem;
+  margin-left: 1.9rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+}
+
+.inline-subform-grid {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.4fr) minmax(130px, 1fr) auto auto;
+  gap: var(--space-2);
+  align-items: end;
+}
+
+.topic-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.topic-edit-full {
+  grid-column: 1 / -1;
+}
+
+/* ==========================================================================
+   Tab 2: Exam Countdowns & Notion Toggle Syllabi
+   ========================================================================== */
+
+.exams-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: var(--space-4);
+}
+
+.exams-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.exam-form-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  background: var(--bg-surface);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.exam-form-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) minmax(140px, 1fr) minmax(120px, 1fr);
+  gap: var(--space-3);
+}
+
+.exam-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  background: var(--bg-page);
+  box-shadow: var(--shadow-card);
+  margin-bottom: var(--space-4);
+  overflow: hidden;
+}
+
+.exam-card-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--bg-page);
+  align-items: center;
+}
+
+.exam-title-heading {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.exam-title-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 0.15rem 0;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.exam-title-trigger:hover .exam-title-underline {
+  color: var(--accent-text);
+}
+
+.exam-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-sm);
+  color: var(--text-secondary);
+  flex: none;
+  transform: rotate(0deg);
+  transition: transform 160ms ease, background-color 140ms ease;
+}
+
+.exam-title-trigger:hover .exam-chevron {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.exam-title-trigger[aria-expanded="true"] .exam-chevron {
+  transform: rotate(90deg);
+  background: var(--bg-block);
+  color: var(--text-primary);
+}
+
+.exam-countdown-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(54px, 60px));
+  gap: 0.35rem;
+}
+
+.countdown-cell {
+  text-align: center;
+  padding: 0.4rem 0.25rem;
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.countdown-cell--imminent {
+  background: var(--tag-red-bg);
+  border-color: transparent;
+  color: var(--tag-red-fg);
+}
+
+.countdown-num {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.countdown-unit {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
+.exam-toolbar-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.55rem var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.exam-counts-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accordion disclosure inner wrapper (never style borders/padding on [hidden="until-found"] element itself) */
+.exam-syllabus-body {
+  padding: var(--space-4);
+  background: var(--bg-page);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.exam-syllabus-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.syllabus-status-group {
+  margin-bottom: var(--space-4);
+}
+
+.syllabus-status-group:last-child {
+  margin-bottom: 0;
+}
+
+.syllabus-group-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 var(--space-2);
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Native <dialog> Modal & Undo Toast
+   ========================================================================== */
+
+dialog.notion-dialog {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-xl);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  padding: var(--space-5);
+  max-width: min(520px, 92vw);
+  width: 100%;
+  box-shadow: var(--shadow-modal);
+}
+
+dialog.notion-dialog::backdrop {
+  background: rgba(15, 15, 15, 0.45);
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: var(--space-3);
+}
+
+.dialog-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.dialog-section {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+  padding: 0.85rem;
+  margin-bottom: var(--space-3);
+}
+
+.undo-toast {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--r-md);
+  background: var(--text-primary);
+  color: var(--bg-page);
+  box-shadow: var(--shadow-modal);
+  font-size: 0.875rem;
+}
+
+.undo-toast .btn {
+  border-color: transparent;
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.empty-state {
+  border: 1px dashed var(--border-control);
+  border-radius: var(--r-lg);
+  padding: var(--space-5);
+  text-align: center;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+}
+
+/* ==========================================================================
+   Responsive & Reduced Motion
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .import-drawer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .exam-card-header {
+    grid-template-columns: 1fr;
+  }
+
+  .exam-countdown-panel {
+    align-items: flex-start;
+  }
+
+  .exam-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-add-form {
+    grid-template-columns: 1fr;
+  }
+
+  .inline-subform-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .notion-page-header,
+  .section-ribbon,
+  .panel-inner {
+    padding-inline: var(--space-3);
+  }
+
+  .metrics-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .exam-form-grid,
+  .topic-edit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topic-links-strip,
+  .inline-subform {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
