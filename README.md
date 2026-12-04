@@ -1,6 +1,6 @@
 # The Daily Syllabus
 
-A newspaper-styled study tracker for organizing syllabus topics and tracking
+A study tracker for organizing syllabus topics and tracking
 exam countdowns. Topics can be imported from pasted text or CSV, edited, and
 reordered; app data is saved in the browser.
 
