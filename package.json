@@ -1,0 +1,23 @@
+{
+  "name": "daily-syllabus",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "The Daily Syllabus — Newspaper-styled smart study tracker and exam countdowns.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^1.87.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "temporal-polyfill": "^1.0.9"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  }
+}
